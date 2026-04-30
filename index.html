@@ -1,0 +1,810 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Boundless Alchemy — Independent Game Studio</title>
+
+  <!-- Google Fonts: Cormorant Garamond + Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,600;1,300&family=Inter:wght@300;400&display=swap"
+    rel="stylesheet"
+  />
+
+  <style>
+    /* ─── Reset & base ─── */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --bg:          #0D1121;
+      --gold:        #C9A84C;
+      --gold-dim:    rgba(201, 168, 76, 0.18);
+      --silver:      #B8C4D0;
+      --body-text:   #F0EAD6;
+      --indigo:      #2E1F6B;
+      --card-bg:     #1A1F35;
+      --card-border: rgba(201, 168, 76, 0.35);
+
+      --font-display: 'Cormorant Garamond', Georgia, serif;
+      --font-body:    'Inter', system-ui, sans-serif;
+
+      --section-pad: 110px 0;
+      --max-w:       960px;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--body-text);
+      font-family: var(--font-body);
+      font-weight: 300;
+      font-size: 17px;
+      line-height: 1.75;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ─── Layout utility ─── */
+    .container {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0 40px;
+    }
+
+    /* ─── Nav ─── */
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      padding: 28px 40px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      /* Transparent — sits over hero */
+    }
+
+    .nav-brand {
+      font-family: var(--font-display);
+      font-weight: 300;
+      font-size: 1.15rem;
+      letter-spacing: 0.12em;
+      color: var(--body-text);
+      text-decoration: none;
+      text-transform: uppercase;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 40px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-family: var(--font-body);
+      font-weight: 300;
+      font-size: 0.8rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--silver);
+      text-decoration: none;
+      transition: color 0.25s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--gold);
+    }
+
+    /* ─── Hero ─── */
+    #hero {
+      position: relative;
+      height: 100vh;
+      min-height: 600px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      overflow: hidden;
+    }
+
+    /* Subtle radial glow behind the hero text — suggests light from darkness */
+    #hero::before {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 700px;
+      height: 700px;
+      background: radial-gradient(
+        ellipse at center,
+        rgba(46, 31, 107, 0.55) 0%,
+        rgba(13, 17, 33, 0) 70%
+      );
+      pointer-events: none;
+    }
+
+    /* ─── Decorative SVG arc ─── */
+    .hero-arc {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 520px;
+      height: 520px;
+      pointer-events: none;
+      opacity: 0.22;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 22px;
+    }
+
+    .hero-eyebrow {
+      font-family: var(--font-body);
+      font-weight: 300;
+      font-size: 0.72rem;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+
+    .hero-tagline {
+      font-family: var(--font-display);
+      font-weight: 300;
+      font-style: italic;
+      font-size: clamp(1.05rem, 2.2vw, 1.35rem);
+      color: var(--silver);
+      letter-spacing: 0.02em;
+      max-width: 520px;
+      line-height: 1.55;
+    }
+
+    /* Scroll indicator */
+    .scroll-cue {
+      position: absolute;
+      bottom: 42px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      opacity: 0.45;
+    }
+
+    .scroll-cue span {
+      font-family: var(--font-body);
+      font-size: 0.65rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--silver);
+    }
+
+    .scroll-arrow {
+      width: 1px;
+      height: 42px;
+      background: linear-gradient(to bottom, var(--silver), transparent);
+      animation: scrollPulse 2.4s ease-in-out infinite;
+    }
+
+    @keyframes scrollPulse {
+      0%, 100% { opacity: 0.45; transform: scaleY(1); }
+      50%       { opacity: 0.9;  transform: scaleY(1.06); }
+    }
+
+    /* ─── Thin gold rule ─── */
+    .section-rule {
+      width: 38px;
+      height: 1px;
+      background: var(--gold);
+      margin-bottom: 36px;
+      opacity: 0.7;
+    }
+
+    /* ─── Section shared ─── */
+    .section-eyebrow {
+      font-family: var(--font-body);
+      font-size: 0.7rem;
+      font-weight: 300;
+      letter-spacing: 0.26em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 14px;
+    }
+
+    .section-heading {
+      font-family: var(--font-display);
+      font-weight: 600;
+      font-size: clamp(2rem, 4vw, 2.8rem);
+      letter-spacing: 0.015em;
+      color: var(--body-text);
+      line-height: 1.15;
+      margin-bottom: 28px;
+    }
+
+    /* ─── About ─── */
+    #about {
+      padding: var(--section-pad);
+      border-top: 1px solid rgba(184, 196, 208, 0.08);
+    }
+
+    #about .about-body {
+      max-width: 620px;
+    }
+
+    #about p {
+      font-size: 1.08rem;
+      color: var(--silver);
+      line-height: 1.85;
+    }
+
+    #about p + p {
+      margin-top: 20px;
+    }
+
+    /* ─── Games ─── */
+    #games {
+      padding: var(--section-pad);
+      border-top: 1px solid rgba(184, 196, 208, 0.08);
+    }
+
+    .games-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+      gap: 28px;
+      margin-top: 48px;
+    }
+
+    /* Premium game card */
+    .game-card {
+      background-color: var(--card-bg);
+      background-image: url('https://images.unsplash.com/photo-1462331940025-496dfbfc7564?w=800&q=80');
+      background-size: cover;
+      background-position: center;
+      border: 1px solid var(--card-border);
+      border-radius: 3px;
+      padding: 0;
+      position: relative;
+      overflow: hidden;
+      transition: border-color 0.3s ease, transform 0.3s ease;
+    }
+
+    .game-card:hover {
+      border-color: rgba(201, 168, 76, 0.65);
+      transform: translateY(-3px);
+    }
+
+    /* Thin gold top accent bar */
+    .game-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+      opacity: 0.6;
+      z-index: 2;
+    }
+
+    /* Dark overlay so text remains readable over the space image */
+    .game-card-overlay {
+      position: relative;
+      z-index: 1;
+      padding: 42px 40px 36px;
+      background: linear-gradient(to bottom, rgba(10,10,25,0.55) 0%, rgba(10,10,25,0.80) 100%);
+    }
+
+    .game-card-status {
+      font-family: var(--font-body);
+      font-size: 0.65rem;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: var(--gold);
+      opacity: 0.8;
+      margin-bottom: 18px;
+    }
+
+    .game-card-title {
+      font-family: var(--font-display);
+      font-weight: 600;
+      font-size: 2.1rem;
+      letter-spacing: 0.02em;
+      color: var(--body-text);
+      line-height: 1.1;
+      margin-bottom: 14px;
+    }
+
+    .game-card-desc {
+      font-size: 0.92rem;
+      color: var(--silver);
+      line-height: 1.7;
+      margin-bottom: 0;
+    }
+
+    /* ─── Press ─── */
+    #press {
+      padding: var(--section-pad);
+      border-top: 1px solid rgba(184, 196, 208, 0.08);
+    }
+
+    .press-body {
+      max-width: 560px;
+    }
+
+    .press-body p {
+      font-size: 1rem;
+      color: var(--silver);
+      margin-bottom: 22px;
+    }
+
+    .press-email {
+      display: inline-block;
+      font-family: var(--font-body);
+      font-size: 1.02rem;
+      font-weight: 400;
+      color: var(--gold);
+      text-decoration: none;
+      border-bottom: 1px solid transparent;
+      padding-bottom: 1px;
+      transition: border-color 0.25s ease;
+    }
+
+    .press-email:hover {
+      border-color: var(--gold);
+    }
+
+    /* ─── Footer ─── */
+    footer {
+      padding: 48px 40px;
+      border-top: 1px solid rgba(184, 196, 208, 0.08);
+      text-align: center;
+    }
+
+    footer p {
+      font-family: var(--font-body);
+      font-size: 0.78rem;
+      font-weight: 300;
+      letter-spacing: 0.08em;
+      color: var(--silver);
+      opacity: 0.55;
+    }
+
+    /* ─── Responsive: hold up at 768px ─── */
+    @media (max-width: 860px) {
+      nav {
+        padding: 22px 24px;
+      }
+
+      .container {
+        padding: 0 24px;
+      }
+
+      footer {
+        padding: 48px 24px;
+      }
+
+      .hero-arc {
+        width: 340px;
+        height: 340px;
+      }
+
+      .games-grid {
+        grid-template-columns: 1fr;
+      }
+
+      :root {
+        --section-pad: 80px 0;
+      }
+    }
+
+    @media (max-width: 540px) {
+      .nav-links {
+        gap: 24px;
+      }
+
+      .nav-brand {
+        font-size: 1rem;
+      }
+    }
+
+    /* ─── Title gold glow ─── */
+    .hero-title {
+      font-family: var(--font-display);
+      font-weight: 300;
+      font-size: clamp(3.6rem, 8vw, 6.2rem);
+      letter-spacing: 0.04em;
+      line-height: 1.05;
+      color: var(--body-text);
+      text-shadow:
+        0 0 40px rgba(201, 168, 76, 0.30),
+        0 0 80px rgba(201, 168, 76, 0.15);
+    }
+
+    /* ─── Shimmer on the italic gold "Alchemy" word ─── */
+    @keyframes shimmerGold {
+      0%   { background-position: -200% center; }
+      100% { background-position:  200% center; }
+    }
+
+    .hero-title em {
+      font-style: italic;
+      font-weight: 300;
+      /* Shimmer gradient: moves a bright highlight left to right, very slowly */
+      background: linear-gradient(
+        100deg,
+        #C9A84C 0%,
+        #C9A84C 35%,
+        #EDD98A 50%,
+        #C9A84C 65%,
+        #C9A84C 100%
+      );
+      background-size: 200% auto;
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: shimmerGold 10s linear infinite;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ═══════════════════════════════════════
+       NAV
+  ═══════════════════════════════════════ -->
+  <nav aria-label="Primary navigation">
+    <a href="#" class="nav-brand">Boundless Alchemy</a>
+    <ul class="nav-links">
+      <li><a href="#games">Games</a></li>
+      <li><a href="#press">Press</a></li>
+    </ul>
+  </nav>
+
+
+  <!-- ═══════════════════════════════════════
+       HERO
+  ═══════════════════════════════════════ -->
+  <section id="hero" aria-label="Hero">
+
+    <!--
+      Layer 1 — Canvas particle motes.
+      A WebGL-free 2D canvas covering the full hero. ~35 luminous motes drift
+      upward with a gentle sin/cos wobble — gold and silver, soft glow via
+      shadowBlur. Each has an independent lifecycle (fade-in, drift, fade-out,
+      respawn). Organic, ambient, never frantic.
+    -->
+    <canvas id="hero-magic" aria-hidden="true" style="
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      pointer-events: none;
+      z-index: 1;
+    "></canvas>
+
+    <!--
+      Decorative alchemical arc — thin gold ring, partially clipped,
+      suggesting a celestial or geometric symbol without being literal.
+      Two arcs offset to create a crescent/orbital feel.
+    -->
+    <svg
+      class="hero-arc"
+      viewBox="0 0 520 520"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+      aria-hidden="true"
+    >
+      <!-- Outer thin ring — full circle, low opacity -->
+      <circle
+        cx="260" cy="260" r="240"
+        stroke="#C9A84C"
+        stroke-width="0.8"
+        opacity="0.6"
+      />
+
+      <!-- Inner arc — partial, rotated — creates orbital asymmetry -->
+      <circle
+        cx="260" cy="260" r="196"
+        stroke="#C9A84C"
+        stroke-width="0.5"
+        stroke-dasharray="560 660"
+        stroke-dashoffset="80"
+        opacity="0.45"
+      />
+
+      <!-- Fine cross-hair tick marks at cardinal points — restrained geometric detail -->
+      <line x1="260" y1="14"  x2="260" y2="30"  stroke="#C9A84C" stroke-width="0.7" opacity="0.5" />
+      <line x1="260" y1="490" x2="260" y2="506" stroke="#C9A84C" stroke-width="0.7" opacity="0.5" />
+      <line x1="14"  y1="260" x2="30"  y2="260" stroke="#C9A84C" stroke-width="0.7" opacity="0.5" />
+      <line x1="490" y1="260" x2="506" y2="260" stroke="#C9A84C" stroke-width="0.7" opacity="0.5" />
+
+      <!-- Small center dot — the point of origin -->
+      <circle cx="260" cy="260" r="1.8" fill="#C9A84C" opacity="0.55" />
+    </svg>
+
+    <!-- Hero text -->
+    <div class="hero-content">
+      <p class="hero-eyebrow">Independent Game Studio</p>
+      <h1 class="hero-title">Boundless<br /><em>Alchemy</em></h1>
+      <p class="hero-tagline">We craft experiences using grit and imagination.</p>
+    </div>
+
+    <!-- Scroll indicator -->
+    <div class="scroll-cue" aria-hidden="true">
+      <span>Scroll</span>
+      <div class="scroll-arrow"></div>
+    </div>
+
+  </section>
+
+
+  <!-- ═══════════════════════════════════════
+       ABOUT
+  ═══════════════════════════════════════ -->
+  <section id="about" aria-labelledby="about-heading">
+    <div class="container">
+      <div class="about-body">
+        <p class="section-eyebrow">Who we are</p>
+        <div class="section-rule" aria-hidden="true"></div>
+        <h2 class="section-heading" id="about-heading">About</h2>
+        <p>
+          Boundless Alchemy is an independent game studio building experiences that
+          stay with you. We make games we'd want to play — crafted with care, fueled
+          by curiosity, and finished to a standard we're proud of.
+        </p>
+        <p>
+          We believe every player who gives us their time deserves something made with
+          real intention. That's not a value statement — it's how we make decisions.
+        </p>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ═══════════════════════════════════════
+       GAMES
+  ═══════════════════════════════════════ -->
+  <section id="games" aria-labelledby="games-heading">
+    <div class="container">
+      <p class="section-eyebrow">What we're making</p>
+      <div class="section-rule" aria-hidden="true"></div>
+      <h2 class="section-heading" id="games-heading">Games</h2>
+
+      <div class="games-grid">
+
+        <!-- Star Thrown card -->
+        <article class="game-card" aria-label="Star Thrown">
+          <div class="game-card-overlay">
+            <p class="game-card-status">Mobile &nbsp;·&nbsp; Coming Soon</p>
+            <h3 class="game-card-title">Star Thrown</h3>
+            <p class="game-card-desc">
+              An epic mobile strategy game. Build your fleet, forge alliances, fight for dominance, and take back Earth.
+            </p>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ═══════════════════════════════════════
+       PRESS
+  ═══════════════════════════════════════ -->
+  <section id="press" aria-labelledby="press-heading">
+    <div class="container">
+      <div class="press-body">
+        <p class="section-eyebrow">Media</p>
+        <div class="section-rule" aria-hidden="true"></div>
+        <h2 class="section-heading" id="press-heading">Press</h2>
+        <p>For press inquiries, screenshots, and assets:</p>
+        <a
+          href="mailto:press@boundlessalchemy.io"
+          class="press-email"
+          aria-label="Email press@boundlessalchemy.io"
+        >press@boundlessalchemy.io</a>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ═══════════════════════════════════════
+       MAGIC PARTICLE SYSTEM (Layer 1)
+       ~35 luminous motes drifting around the hero title.
+       Gold and silver, slow organic wobble, soft glow via shadowBlur.
+       Each particle has its own lifecycle: fade-in → drift → fade-out → respawn.
+  ═══════════════════════════════════════ -->
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      var canvas = document.getElementById('hero-magic');
+      var hero   = document.getElementById('hero');
+      if (!canvas || !hero) return;
+
+      var ctx = canvas.getContext('2d');
+      var W, H;
+
+      /* Outer arc ring spawn origin — measured from the .hero-arc SVG bounding rect */
+      var circleX = 0;
+      var circleY = 0;
+      var circleR = 0;
+
+      function measureCircle() {
+        var arc = document.querySelector('.hero-arc');
+        if (!arc) return;
+        var arcRect    = arc.getBoundingClientRect();
+        var canvasRect = canvas.getBoundingClientRect();
+        circleX = (arcRect.left + arcRect.right)  / 2 - canvasRect.left;
+        circleY = (arcRect.top  + arcRect.bottom) / 2 - canvasRect.top;
+        circleR = arcRect.width / 2;
+      }
+
+      function resize() {
+        var rect = hero.getBoundingClientRect();
+        W = canvas.width  = rect.width;
+        H = canvas.height = rect.height;
+        measureCircle();
+      }
+
+      resize();
+      window.addEventListener('resize', resize);
+
+      /* Re-measure after fonts/layout settle */
+      setTimeout(function () {
+        measureCircle();
+      }, 100);
+
+      /* ── Particle factory ── */
+      /* Spawn zone: random point on the circumference of the outer arc ring.
+         Each particle is given an outward velocity at its spawn angle so motes
+         drift away from the center toward the screen edges. */
+      function spawnOnRing() {
+        var theta  = Math.random() * Math.PI * 2;
+        var jitter = (Math.random() * 2 - 1) * 8; /* ±8px so they don't sit on a hard edge */
+        return {
+          x:     circleX + Math.cos(theta) * (circleR + jitter),
+          y:     circleY + Math.sin(theta) * (circleR + jitter),
+          theta: theta,
+        };
+      }
+
+      function makeParticle(preaged) {
+        /* Lifetime extended 30% vs prior values (5.2–10.4s) */
+        var totalLife = 5200 + Math.random() * 5200;
+        var fadeIn    = 1000 + Math.random() * 1000;
+        var fadeOut   = 1000 + Math.random() * 800;
+        var gold      = Math.random() > 0.45;         /* ~55% gold, ~45% silver */
+        var pos       = spawnOnRing();
+
+        /* Base outward speed — 50% of prior vy range (0.03–0.045) applied at spawn angle */
+        var baseSpeed = 0.03 + Math.random() * 0.015;
+
+        return {
+          x:         pos.x,
+          y:         pos.y,
+          r:         1.5 + Math.random() * 1.5,       /* 1.5–3px */
+          gold:      gold,
+          /* Outward velocity at spawn angle — dominant drift direction is away from center */
+          vx:        Math.cos(pos.theta) * baseSpeed,
+          vy:        Math.sin(pos.theta) * baseSpeed,
+          /* Wobble params: unique frequency and phase per particle */
+          wobbleAmp: 0.3 + Math.random() * 0.5,
+          wobbleFreq: 0.0004 + Math.random() * 0.0006,
+          wobblePhase: Math.random() * Math.PI * 2,
+          blur:      9.6 + Math.random() * 6.4,
+          /* Lifecycle */
+          age:       preaged ? Math.random() * totalLife : 0,
+          totalLife: totalLife,
+          fadeIn:    fadeIn,
+          fadeOut:   fadeOut,
+          /* Wobble accumulator */
+          t: preaged ? Math.random() * 20000 : 0,
+        };
+      }
+
+      var COUNT = 25;
+      var particles = [];
+      for (var i = 0; i < COUNT; i++) {
+        particles.push(makeParticle(true)); /* pre-age so they don't all start together */
+      }
+
+      var lastTs = null;
+
+      function alpha(p) {
+        var remaining = p.totalLife - p.age;
+        if (p.age < p.fadeIn) {
+          return p.age / p.fadeIn;
+        } else if (remaining < p.fadeOut) {
+          return remaining / p.fadeOut;
+        }
+        return 1;
+      }
+
+      function tick(ts) {
+        if (!lastTs) lastTs = ts;
+        var dt = Math.min(ts - lastTs, 50); /* cap delta to avoid jump after tab-switch */
+        lastTs = ts;
+
+        ctx.clearRect(0, 0, W, H);
+
+        for (var i = 0; i < particles.length; i++) {
+          var p = particles[i];
+
+          /* Age and respawn */
+          p.age += dt;
+          p.t   += dt;
+          if (p.age >= p.totalLife) {
+            particles[i] = makeParticle(false);
+            continue;
+          }
+
+          /* Position: outward drift + sin wobble */
+          p.x += p.vx + Math.sin(p.t * p.wobbleFreq + p.wobblePhase) * p.wobbleAmp * 0.03;
+          p.y += p.vy;
+
+          /* Respawn when particle exits any edge of the hero canvas */
+          if (p.x < -20 || p.x > W + 20 || p.y < -20 || p.y > H + 20) {
+            particles[i] = makeParticle(false);
+            continue;
+          }
+
+          var a = Math.max(0, Math.min(1, alpha(p)));
+          if (a <= 0) continue;
+
+          /* Gold: rgba(201,168,76,a)  Silver: rgba(184,196,208,a) */
+          var color = p.gold
+            ? 'rgba(201,168,76,' + a + ')'
+            : 'rgba(184,196,208,' + a + ')';
+          var shadowColor = p.gold ? '#C9A84C' : '#B8C4D0';
+
+          ctx.save();
+          ctx.globalAlpha    = 1; /* alpha already baked into fillStyle */
+          ctx.shadowBlur     = p.blur;
+          ctx.shadowColor    = shadowColor;
+          ctx.fillStyle      = color;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          ctx.fill();
+          /* Second pass — brighter core */
+          ctx.shadowBlur  = p.blur * 0.4;
+          ctx.fillStyle   = p.gold
+            ? 'rgba(237,217,138,' + (a * 0.6) + ')'
+            : 'rgba(220,232,245,' + (a * 0.5) + ')';
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r * 0.5, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+        }
+
+        requestAnimationFrame(tick);
+      }
+
+      requestAnimationFrame(tick);
+    });
+  </script>
+
+  <!-- ═══════════════════════════════════════
+       FOOTER
+  ═══════════════════════════════════════ -->
+  <footer>
+    <p>&copy; 2026 Boundless Alchemy. All rights reserved.</p>
+  </footer>
+
+</body>
+</html>
