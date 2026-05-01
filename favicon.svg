@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32">
+  <!-- Background: deep midnight navy with rounded corners -->
+  <rect width="32" height="32" rx="4" ry="4" fill="#0D1121"/>
+
+  <!-- Subtle decorative arc behind the letters (low opacity gold) -->
+  <circle cx="16" cy="16" r="12" fill="none" stroke="#C9A84C" stroke-width="0.5" opacity="0.25"/>
+
+  <!-- BA lettermark in Cormorant Garamond / serif, gold, bold -->
+  <text
+    x="16"
+    y="22"
+    text-anchor="middle"
+    font-family="'Cormorant Garamond', Georgia, 'Times New Roman', serif"
+    font-weight="700"
+    font-size="15"
+    letter-spacing="0.5"
+    fill="#C9A84C"
+  >BA</text>
+</svg>
