@@ -358,6 +358,30 @@
       margin-bottom: 0;
     }
 
+    a.game-card {
+      display: block;
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    .game-card-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      margin-top: 1.25rem;
+      font-size: 0.75rem;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--gold);
+      opacity: 0.75;
+      transition: opacity 0.2s;
+    }
+
+    a.game-card:hover .game-card-link {
+      opacity: 1;
+    }
+
     /* ─── Press ─── */
     #press {
       padding: var(--section-pad);
@@ -609,15 +633,16 @@
       <div class="games-grid">
 
         <!-- Star Thrown card -->
-        <article class="game-card" aria-label="Star Thrown">
+        <a class="game-card" href="https://starthrown.com" target="_blank" rel="noopener" aria-label="Star Thrown — visit starthrown.com">
           <div class="game-card-overlay">
             <p class="game-card-status">Mobile &nbsp;·&nbsp; Coming Soon</p>
             <h3 class="game-card-title">Star Thrown</h3>
             <p class="game-card-desc">
               An epic mobile strategy game. Build your fleet, forge alliances, fight for dominance, and take back Earth.
             </p>
+            <span class="game-card-link">starthrown.com &rarr;</span>
           </div>
-        </article>
+        </a>
 
       </div>
     </div>
