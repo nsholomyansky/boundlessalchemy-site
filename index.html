@@ -24,6 +24,8 @@
   <link rel="icon" type="image/png" sizes="32x32" href="favicon.svg">
   <link rel="apple-touch-icon" href="favicon.svg">
 
+  <!-- Star Thrown card fonts (Orbitron + Space Grotesk), self-hosted -->
+  <link rel="stylesheet" href="/fonts/st-fonts.css" />
   <!-- Google Fonts: Cormorant Garamond + Inter -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -432,6 +434,65 @@
       opacity: 1;
     }
 
+    /* Star Thrown card: the game's own look (BL-706, 2026-12-14) -- its sky, logo and Earth, Orbitron + Space Grotesk,
+       the gold rim and gold button from starthrown.com. Words unchanged. */
+    .game-card--st {
+      background: #05080f url('/img/starthrown/sky.webp') center / cover no-repeat;
+      border: 1px solid rgba(227, 184, 115, 0.55);
+      border-radius: 12px;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 0 22px rgba(227, 184, 115, 0.14);
+    }
+    .game-card--st:hover { border-color: rgba(240, 192, 96, 0.9); box-shadow: inset 0 1px 0 rgba(255,255,255,0.08), 0 0 28px rgba(240, 192, 96, 0.3); }
+    .game-card--st::before { display: none; }
+    .game-card--st .game-card-overlay {
+      text-align: center;
+      padding: 30px 26px 30px;
+      background: radial-gradient(ellipse at 50% 55%, rgba(5, 8, 15, 0) 0%, rgba(5, 8, 15, 0.55) 100%);
+    }
+    .game-card--st .game-card-status {
+      font-family: 'Orbitron', sans-serif;
+      font-weight: 800;
+      font-size: 12px;
+      letter-spacing: 0.14em;
+      color: #7fd8ff;
+      opacity: 1;
+      margin-bottom: 14px;
+      text-shadow: 0 0 12px rgba(127, 216, 255, 0.45), 0 1px 8px rgba(0, 0, 0, 0.9);
+    }
+    .game-card--st .game-card-title { margin: 0; line-height: 0; }
+    .game-card--st .game-card-title img {
+      display: block;
+      width: min(250px, 78%);
+      height: auto;
+      margin: 0 auto;
+      filter: drop-shadow(0 4px 14px rgba(0, 0, 0, 0.7));
+    }
+    .game-card--st .st-earth { display: block; width: 132px; height: auto; margin: 6px auto 14px; }
+    .game-card--st .game-card-desc {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 15px;
+      font-weight: 500;
+      color: #d8e4f5;
+      line-height: 1.55;
+      text-shadow: 0 1px 8px rgba(0, 0, 0, 0.9);
+    }
+    .game-card--st .game-card-link {
+      margin-top: 20px;
+      padding: 0.8rem 1.4rem;
+      border-radius: 6px;
+      background: linear-gradient(135deg, #8a6010 0%, #f0c060 100%);
+      color: #05080f;
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 0.9rem;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      text-transform: none;
+      opacity: 1;
+      transition: box-shadow 0.2s;
+    }
+    a.game-card--st:hover .game-card-link { box-shadow: 0 0 16px rgba(240, 192, 96, 0.45); }
+    @media (max-width: 480px) { .game-card--st .game-card-status { font-size: 11px; letter-spacing: 0.1em; } }
+
     .game-notice {
       margin-top: 16px;
       font-size: 0.78rem;
@@ -702,10 +763,11 @@
       <div class="games-grid">
 
         <!-- Star Thrown card -->
-        <a class="game-card" href="https://starthrown.com" target="_blank" rel="noopener" aria-label="Star Thrown — visit starthrown.com">
+        <a class="game-card game-card--st" href="https://starthrown.com" target="_blank" rel="noopener" aria-label="Star Thrown — visit starthrown.com">
           <div class="game-card-overlay">
             <p class="game-card-status">Out now &nbsp;·&nbsp; iPhone and Android</p>
-            <h3 class="game-card-title">Star Thrown</h3>
+            <h3 class="game-card-title"><img src="/img/starthrown/logo.webp" alt="Star Thrown" width="520" height="336" /></h3>
+            <img class="st-earth" src="/img/starthrown/earth.webp" alt="" width="320" height="320" />
             <p class="game-card-desc">
               A massively multiplayer strategy game set in Space. AI took Earth. Humans want it back.
             </p>
